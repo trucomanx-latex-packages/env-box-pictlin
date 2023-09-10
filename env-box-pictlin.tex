@@ -1,0 +1,252 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{env-box-pictlin}
+\usepackage{lipsum}
+\usepackage{comment}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{mdframed}
+
+%opening
+\title{env-box-pictlin package}
+\author{Fernando Pujaico Rivera}
+
+\NewEnvBoxPictLinGlobal[
+PreTitleName=THEOREM,
+]{theorem-pictlin}{TheoremPictLinCounter}{TheoremPictLinListingExt}
+
+
+\NewEnvBoxPictLinGlobal[
+PreTitleName=DEFINITION,
+CounterWith=section,
+BackColor=white,
+FrameColor=blue!50!black,
+TitleColor=blue!50!black,
+TitleFont=\bfseries,
+LeftRuleLength=4pt,
+BeforeSpaceLength=4pt,
+AfterSpaceLength=0pt,
+ImageObject={\pgfornament[color=blue!50!black,width=8ex]{2}},
+ImageWidthLength=8ex,
+LeftPaddingLength=8pt,
+RightPaddingLength=8pt,
+TopPaddingLength=8pt,
+BottomPaddingLength=8pt,
+PostImageObject={\hspace{2ex}}
+]{definition-pictlin}{DefinitionPictLinCounter}{DefinitionPictLinListingExt}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Creates a theorem-pictlin environment
+\end{abstract}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Install package}\label{sec:install}
+Put the env-box-pictlin.sty file in any of these locations
+\begin{itemize}
+\item Put the \texttt{env-box-pictlin.sty} file in the same path of main tex file, or.
+\item Execute the commmand:
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+kpsewhich -var-value=TEXMFHOME
+\end{verbatim}
+\end{mdframed}
+and this returns the path of local tex files. By example, if returns 
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+/home/username/texmf
+\end{verbatim}
+\end{mdframed}
+then, put the \texttt{env-box-pictlin.sty} file in the directory.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+/home/username/texmf/tex/latex/env-box-pictlin/env-box-pictlin.sty
+\end{verbatim}
+\end{mdframed}
+\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Install and compile when we use a custom path}
+If we put the \texttt{env-box-pictlin.sty} style file in the path \texttt{/path/of/styles}.
+Then, we need follow the next steps to compile the \texttt{maincode.tex} main tex file that use the \verb|\usepackage{env-box-pictlin}| code.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+export TEXINPUTS=/path/of/styles:$TEXINPUTS
+pdflatex maincode
+pdflatex maincode
+pdflatex maincode
+\end{verbatim}
+\end{mdframed}
+The last commands are executed from the path of \texttt{maincode.tex} file.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Load the package}
+To load the package use the next command in the preamble of main tex document.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\usepackage{env-box-pictlin}
+\end{verbatim}
+\end{mdframed}
+
+The command \texttt{usepackage} find the \texttt{env-box-pictlin.sty} file 
+in the directories listed in the Section \ref{sec:install}.
+By other side, if we locate the \texttt{env-box-pictlin.sty} file in
+\texttt{/some/path}, then we can load the package using the next command.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\usepackage{/some/path/env-box-pictlin}
+\end{verbatim}
+\end{mdframed}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using the package}
+They are shown some examples use of all macros in the package.
+All the code should setted before the \verb|\begin{document}|.
+
+
+The next code generates an enviroment called \texttt{theorem-pictlin} with 
+a counter name \texttt{TheoremPictLin} \texttt{Counter},
+a file extension name \texttt{TheoremPictLinListingExt} and 
+pre-title name \texttt{Theorem}.
+
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\NewEnvBoxPictLinGlobal[
+    PreTitleName=THEOREM,
+]{theorem-pictlin}{TheoremPictLinCounter}{TheoremPictLinListingExt}
+\end{verbatim}
+\end{mdframed}
+
+%%
+
+The next code generates an enviroment called \texttt{definition-pictlin} with 
+a counter name \texttt{Definition} \texttt{PictLinCounter},
+a file extension name \texttt{DefinitionPictLinListingExt} and 
+pre-title name \texttt{Definition}.
+
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\NewEnvBoxPictLinGlobal[
+    PreTitleName=DEFINITION,
+    CounterWith=section,
+    BackColor=white,
+    FrameColor=blue!50!black,
+    TitleColor=blue!50!black,
+    TitleFont=\bfseries,
+    LeftRuleLength=4pt,
+    BeforeSpaceLength=4pt,
+    AfterSpaceLength=0pt,
+    ImageObject={\pgfornament[color=blue!50!black,width=8ex]{2}},
+    ImageWidthLength=8ex,
+    LeftPaddingLength=8pt,
+    RightPaddingLength=8pt,
+    TopPaddingLength=8pt,
+    BottomPaddingLength=8pt,
+    PostImageObject={\hspace{2ex}}
+]{definition-pictlin}{DefinitionPictLinCounter}{DefinitionPictLinListingExt}
+\end{verbatim}
+\end{mdframed}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using created enviroment}
+Some examples will be presented in this section.
+
+%
+
+The next code shows the use of \texttt{theorem-pictlin} enviroment.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{theorem-pictlin}
+\lipsum[1][1-3]
+\end{theorem-pictlin}
+\end{verbatim}
+\end{mdframed}
+
+\begin{theorem-pictlin}
+\lipsum[1][1-3]
+\end{theorem-pictlin}
+
+%
+
+
+The next code shows the use of \texttt{definition-pictlin} enviroment.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{definition-pictlin}
+\lipsum[1][1-3]
+\end{definition-pictlin}
+\end{verbatim}
+\end{mdframed}
+
+\begin{definition-pictlin}
+\lipsum[1][1-3]
+\end{definition-pictlin}
+
+%
+
+The Theorem \ref{theo:A} shows the use of \texttt{theorem-pictlin} 
+enviroment with title and reference label.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{theorem-pictlin}[Theorem with title and reference]
+\label{theo:A}
+\lipsum[1][1-3]
+\end{theorem-pictlin}
+\end{verbatim}
+\end{mdframed}
+
+\begin{theorem-pictlin}[Theorem with title and reference]
+\label{theo:A}
+\lipsum[1][1-3]
+\end{theorem-pictlin}
+
+The Definition \ref{def:A} shows the use of \texttt{definition-pictlin} 
+enviroment with title and reference label.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{definition-pictlin}[Definition with title and reference]
+\label{def:A}
+\lipsum[1][1-3]
+\end{definition-pictlin}
+\end{verbatim}
+\end{mdframed}
+
+\begin{definition-pictlin}[Definition with title and reference]
+\label{def:A}
+\lipsum[1][1-3]
+\end{definition-pictlin}
+
+
+\section{Listing the enviroment}
+
+The next code shows the use of listing of the \texttt{theorem-pictlin} environment;
+the listing is shown like  a non numbered section,
+this by the use of command \texttt{section*}.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\tcblistof[\section*]{TheoremPictLinListingExt}{List of theorem-pictlin}
+\end{verbatim}
+\end{mdframed}
+
+\tcblistof[\section*]{TheoremPictLinListingExt}{List of theorem-pictlin}
+
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\tcblistof[\section*]{DefinitionPictLinListingExt}{List of definition-pictlin}
+\end{verbatim}
+\end{mdframed}
+\tcblistof[\section*]{DefinitionPictLinListingExt}{List of definition-pictlin}
+
+
+\end{document}
