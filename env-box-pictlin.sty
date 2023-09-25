@@ -159,10 +159,10 @@ LeftSpaceLength=0pt,
 RightSpaceLength=0pt,
 ImageObject={\pgfornament[color=red!50!black,width=4ex]{1}},
 ImageWidthLength=4ex,
-LeftPaddingLength=8pt,
-RightPaddingLength=8pt,
-TopPaddingLength=8pt,
-BottomPaddingLength=8pt,
+LeftPaddingLength=4pt,
+RightPaddingLength=4pt,
+TopPaddingLength=4pt,
+BottomPaddingLength=4pt,
 PostImageObject={},
 Breakable=true
 }
@@ -217,37 +217,29 @@ number within=\DatCtxVar{#2}{CounterWith}
     {%% \tcbtitle is the title write by the user
     \tcbset{list text={##1}}
     }
+  \ifdefempty{\tcbtitletext}
+    {
+        \tcbset{before upper={\addtocounter{#3}{-1}\refstepcounter{#3}%
+        \DatCtxVar{#2}{PostImageObject}%
+        \textcolor{\DatCtxVar{#2}{TitleColor}}{\DatCtxVar{#2}{TitleFont}\DatCtxVar{#2}{PreTitleName}\;\thetcbcounter\;:\\} \refstepcounter{#3}}}
+    }
+    {%% \tcbtitle is the title write by the user
+        \tcbset{before upper={\addtocounter{#3}{-1}\refstepcounter{#3}%
+        \DatCtxVar{#2}{PostImageObject}%
+        \textcolor{\DatCtxVar{#2}{TitleColor}}{\DatCtxVar{#2}{TitleFont}\DatCtxVar{#2}{PreTitleName}\;\thetcbcounter\;--\;\tcbtitle\;:\\} \refstepcounter{#3}}}
+    }
   },
   %
   overlay unbroken and first ={%
-    \coordinate (X) at ([xshift=-0.5\DatCtxVar{#2}{ImageWidthLength}-0.5\DatCtxVar{#2}{LeftRuleLength}]frame.north west);
-    \node[rotate=0, minimum width=\DatCtxVar{#2}{ImageWidthLength}, right, font=\DatCtxVar{#2}{TitleFont}]  at (X) 
+    \coordinate (X) at ([xshift=0.5\DatCtxVar{#2}{LeftRuleLength}]frame.north west);
+    \node[rotate=0,inner sep=0,outer sep=0,minimum width=\DatCtxVar{#2}{ImageWidthLength},below, font=\DatCtxVar{#2}{TitleFont}]  at (X) 
     {%
-    \begin{minipage}{\DatCtxVar{#2}{ImageWidthLength}}
-    \centering
-    \DatCtxVar{#2}{ImageObject}
-    \end{minipage}
+\begin{minipage}{\DatCtxVar{#2}{ImageWidthLength}}
+\centering
+\DatCtxVar{#2}{ImageObject}
+\end{minipage}
     };
     %
-    %\coordinate (Y) at ([xshift=0.5\DatCtxVar{#2}{ImageWidthLength}]frame.north west);
-    %\coordinate (Y) at ([xshift=\DatCtxVar{#2}{LeftRuleLength}-4pt]frame.north west);
-    \coordinate (Y) at ([xshift=0pt]frame.north west);
-    \node[rotate=0, minimum width=\DatCtxVar{#2}{ImageWidthLength}, right, font=\DatCtxVar{#2}{TitleFont}]  at (Y) 
-    {%
-\hspace{\DatCtxVar{#2}{LeftPaddingLength}}%
-\hspace{\DatCtxVar{#2}{LeftRuleLength}}%
-\if##1\@empty\relax\relax
-\DatCtxVar{#2}{PostImageObject}%
-\begin{varwidth}[b]{\dimexpr\linewidth-30pt+\DatCtxVar{#2}{TitleExtraLength}\relax}
-\textcolor{\DatCtxVar{#2}{TitleColor}}{\DatCtxVar{#2}{PreTitleName}\;\thetcbcounter\;:}
-\end{varwidth}
-\else
-\DatCtxVar{#2}{PostImageObject}%
-\begin{varwidth}[b]{\dimexpr\linewidth-30pt+\DatCtxVar{#2}{TitleExtraLength}\relax}
-\textcolor{\DatCtxVar{#2}{TitleColor}}{\DatCtxVar{#2}{PreTitleName}\;\thetcbcounter\;--\;\tcbtitle\;:}
-\end{varwidth}
-\fi
-    };%
   },
   %
   %
