@@ -193,10 +193,10 @@ number within=\DatCtxVar{#2}{CounterWith}
   title={##1},
   detach title,
   colback=\DatCtxVar{#2}{BackColor},
-  colframe=\DatCtxVar{#2}{FrameColor},
+  colframe=white,%\DatCtxVar{#2}{FrameColor},
   coltitle=\DatCtxVar{#2}{TitleColor},
   fonttitle=\DatCtxVar{#2}{TitleFont},
-  leftrule=\DatCtxVar{#2}{LeftRuleLength}, toprule=-0.0pt, rightrule=-0.0pt, bottomrule=-0.0pt,
+  leftrule=0pt, toprule=0pt, rightrule=0pt, bottomrule=0pt,
   breakable=\DatCtxVar{#2}{Breakable},
   enhanced,
   sharp corners,
@@ -239,6 +239,7 @@ number within=\DatCtxVar{#2}{CounterWith}
 \DatCtxVar{#2}{ImageObject}
 \end{minipage}
     };
+  \draw[line width=\DatCtxVar{#2}{LeftRuleLength}, color=\DatCtxVar{#2}{FrameColor}] (frame.west |- frame.north) -- (frame.west |- frame.south);
     %
   },
   %
