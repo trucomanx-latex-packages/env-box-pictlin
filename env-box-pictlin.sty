@@ -232,6 +232,7 @@ number within=\DatCtxVar{#2}{CounterWith}
   %
   overlay unbroken and first ={%
     \coordinate (X) at ([xshift=0.5\DatCtxVar{#2}{LeftRuleLength}]frame.north west);
+    \draw[line width=\DatCtxVar{#2}{LeftRuleLength}, color=\DatCtxVar{#2}{FrameColor}] (frame.west |- frame.north) -- (frame.west |- frame.south);    
     \node[rotate=0,inner sep=0,outer sep=0,minimum width=\DatCtxVar{#2}{ImageWidthLength},below, font=\DatCtxVar{#2}{TitleFont}]  at (X) 
     {%
 \begin{minipage}{\DatCtxVar{#2}{ImageWidthLength}}
@@ -239,7 +240,6 @@ number within=\DatCtxVar{#2}{CounterWith}
 \DatCtxVar{#2}{ImageObject}
 \end{minipage}
     };
-  \draw[line width=\DatCtxVar{#2}{LeftRuleLength}, color=\DatCtxVar{#2}{FrameColor}] (frame.west |- frame.north) -- (frame.west |- frame.south);
     %
   },
   %
